@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUMB OF DESTRUCTION: THE RISE OF THE DOUGH-DRAKE</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: #05050a;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #movie-screen {
+            position: relative;
+            width: 800px;
+            height: 450px;
+            background: linear-gradient(to bottom, #1a1a2e 0%, #16213e 100%);
+            border: 4px solid #333;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        /* Scenery */
+        .city-scape {
+            position: absolute;
+            bottom: 0;
+            width: 200%;
+            height: 100px;
+            background: repeating-linear-gradient(90deg, #0a0a0a 0, #0a0a0a 40px, transparent 40px, transparent 60px);
+            animation: moveCity 10s linear infinite;
+        }
+
+        @keyframes moveCity {
+            from { transform: translateX(0); }
+            to { transform: translateX(-400px); }
+        }
+
+        /* Characters */
+        .actor {
+            position: absolute;
+            font-size: 50px;
+            transition: all 0.5s ease-in-out;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));
+        }
+
+        #cookie-dragon {
+            left: -100px;
+            top: 150px;
+            z-index: 10;
+        }
+
+        #godzilla {
+            right: -150px;
+            bottom: 50px;
+            font-size: 120px;
+            z-index: 5;
+            transform: scaleX(-1);
+        }
+
+        /* UI Elements */
+        #subtitle-box {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            background: rgba(0,0,0,0.7);
+            padding: 10px 0;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        #action-effects {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .explosion {
+            position: absolute;
+            background: radial-gradient(circle, #ff5f00, transparent);
+            border-radius: 50%;
+            animation: boom 0.4s ease-out forwards;
+        }
+
+        @keyframes boom {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+
+        .title-card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 100;
+            background: #000;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: opacity 2s;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            background: #e94560;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="movie-screen">
+    <div class="city-scape"></div>
+    <div id="action-effects"></div>
+    
+    <div id="cookie-dragon" class="actor">🍪</div>
+    <div id="godzilla" class="actor">🦖</div>
+
+    <div id="subtitle-box">PRESS PLAY TO BEGIN THE CARNAGE</div>
+
+    <div id="title-overlay" class="title-card">
+        <h1>CRUMB OF DESTRUCTION</h1>
+        <p>A Cinematic Masterpiece</p>
+        <button onclick="playMovie()">START MOVIE</button>
+    </div>
+</div>
+
+<script>
+    const subs = document.getElementById('subtitle-box');
+    const cookie = document.getElementById('cookie-dragon');
+    const zilla = document.getElementById('godzilla');
+    const effects = document.getElementById('action-effects');
+    const title = document.getElementById('title-overlay');
+
+    const script = [
+        { time: 1000, sub: "TOKYO. 11:45 PM. A forgotten chocolate chip cookie is left in a microwave too long...", action: () => {
+            cookie.style.left = "100px";
+        }},
+        { time: 4000, sub: "The radiation reacts with the sugar. The dough begins to SCALE.", action: () => {
+            cookie.innerHTML = "🐲";
+            cookie.style.fontSize = "80px";
+            cookie.style.filter = "drop-shadow(0 0 20px #ffcc00)";
+        }},
+        { time: 7000, sub: "Something rises from the depths to stop the snack-pocalypse!", action: () => {
+            zilla.style.right = "50px";
+        }},
+        { time: 9000, sub: "GODZILLA: 'SKREEEEEE-OONK!' (Translates to: Get off my lawn, biscuit!)", action: () => {
+            createExplosion(600, 200);
+        }},
+        { time: 12000, sub: "The Cookie-Dragon unleashes a breath of molten caramel!", action: () => {
+            cookie.style.left = "400px";
+            createExplosion(500, 250);
+            zilla.style.transform = "scaleX(-1) rotate(10deg)";
+        }},
+        { time: 15000, sub: "Godzilla charges his Atomic Breath, but he's slipping on crumbs!", action: () => {
+            zilla.style.bottom = "20px";
+        }},
+        { time: 18000, sub: "FINISHING MOVE: THE DOUBLE CHIP CRUNCH!", action: () => {
+            cookie.style.left = "550px";
+            cookie.style.top = "100px";
+            createExplosion(650, 150);
+            createExplosion(600, 100);
+        }},
+        { time: 21000, sub: "Godzilla has been defeated by a baked good.", action: () => {
+            zilla.style.transform = "scaleX(-1) rotate(90deg)";
+            zilla.style.bottom = "-100px";
+            zilla.style.opacity = "0.5";
+        }},
+        { time: 25000, sub: "The city belongs to the Dragon. The King of Monsters is toasted.", action: () => {
+            cookie.style.left = "350px";
+            cookie.style.top = "50px";
+            cookie.style.fontSize = "150px";
+        }},
+        { time: 30000, sub: "FIN. (Click to Rewatch)", action: () => {
+            location.reload();
+        }}
+    ];
+
+    function createExplosion(x, y) {
+        const boom = document.createElement('div');
+        boom.className = 'explosion';
+        boom.style.left = x + 'px';
+        boom.style.top = y + 'px';
+        boom.style.width = '100px';
+        boom.style.height = '100px';
+        effects.appendChild(boom);
+        setTimeout(() => boom.remove(), 400);
+    }
+
+    function playMovie() {
+        title.style.opacity = '0';
+        setTimeout(() => title.style.display = 'none', 2000);
+        
+        script.forEach(scene => {
+            setTimeout(() => {
+                subs.innerText = scene.sub;
+                scene.action();
+            }, scene.time);
+        });
+    }
+</script>
+
+</body>
+</html>
